@@ -4,6 +4,6 @@ dist/
 test-results/
 playwright-report/
 migration/crawl/
-migration/review/
+migration/review/*.pdf
 .env
 capturas/original/

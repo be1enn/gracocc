@@ -5,12 +5,22 @@ import media from '../src/content/review-media.json' with { type:'json' };
 
 const sha256 = data => createHash('sha256').update(data).digest('hex');
 
-test('los 38 originales coinciden con sus hashes y se sirven solo en revisión',async ({page,request,baseURL})=>{
+test('las imágenes coinciden con sus hashes y el PDF se limita a la revisión',async ({page,request,baseURL})=>{
   const review=process.env.GRACOCC_REVIEW==='1';
   await page.goto('./');
   if(!review){
-    await expect(page.locator('img[src*="assets/revision"]')).toHaveCount(0);
-    expect((await request.get('assets/revision/'+media.brand)).status()).toBe(404);
+    const imagesEnabled=process.env.GRACOCC_PUBLIC_IMAGES!=='0';
+    if(imagesEnabled){
+      await expect(page.locator('.hero-brand img')).toBeVisible();
+      await Promise.all(media.images.map(async ({file})=>{
+        const response=await request.get('assets/revision/'+file);
+        expect(response.status(),file).toBe(200);
+        expect(sha256(await response.body()),file).toBe(file.split('.')[0]);
+      }));
+    } else {
+      await expect(page.locator('img[src*="assets/revision"]')).toHaveCount(0);
+    }
+    expect((await request.get('assets/revision/'+media.resolution)).status()).toBe(404);
     expect((await request.get('revision-recursos/')).status()).toBe(404);
     return;
   }

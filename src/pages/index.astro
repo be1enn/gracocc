@@ -4,7 +4,7 @@ import BrandBackdrop from '../components/BrandBackdrop.astro';
 import ResearchIllustration from '../components/ResearchIllustration.astro';
 import LocalImage from '../components/LocalImage.astro';
 import ReviewImage from '../components/ReviewImage.astro';
-import {reviewEnabled,reviewMedia} from '../utils/review.mjs';
+import {mediaEnabled,reviewMedia} from '../utils/review.mjs';
 import {name, university, url, period, status} from '../utils/site.mjs';
 import events from '../content/events.json';
 import research from '../content/research.json';
@@ -15,12 +15,12 @@ const featured = publications.filter(item=>item.featured).slice(0,2);
 ---
 <Base title="Inicio" section="" schema={{'@type':'Organization',name,alternateName:'GRACOCC', parentOrganization:{'@type':'CollegeOrUniversity',name:university}}}>
 <div class="front">
-<section class:list={['front-cover',{'has-brand-backdrop':reviewEnabled}]}>
+<section class:list={['front-cover',{'has-brand-backdrop':mediaEnabled}]}>
   <BrandBackdrop />
   <div class="wrap front-hero">
   <div class="front-copy">
     <p class="kicker"><span></span> Física teórica · Universidad Nacional de Trujillo</p>
-    {reviewEnabled ? <h1 class="hero-brand"><LocalImage src={'assets/revision/'+reviewMedia.heroLogo} width={1280} height={816} alt={name+' (GRACOCC)'} priority /></h1> : <>
+    {mediaEnabled ? <h1 class="hero-brand"><LocalImage src={'assets/revision/'+reviewMedia.heroLogo} width={1280} height={816} alt={name+' (GRACOCC)'} priority /></h1> : <>
       <h1>GRACOCC</h1>
       <p class="front-subtitle">Gravitación, Cosmología,<br class="desktop-break" /> Campos y Cuerdas.</p>
     </>}
@@ -56,7 +56,7 @@ const featured = publications.filter(item=>item.featured).slice(0,2);
     </article>)}
   </div>
 </div></section>
-<section class:list={['wrap','editorial-band','team-spread',{'has-photo':reviewEnabled}]} id="equipo">
+<section class:list={['wrap','editorial-band','team-spread',{'has-photo':mediaEnabled}]} id="equipo">
   <div><p class="kicker"><span></span> El grupo</p><h2>Física teórica desde la UNT</h2><p>GRACOCC reúne a investigadores y estudiantes. El grupo desarrolla su trabajo en el Laboratorio de Física Teórica de la Universidad Nacional de Trujillo.</p><a class="text-link" href={url('nosotros/')}>Historia y trayectoria <span aria-hidden="true">↗</span></a></div>
   <ReviewImage file={reviewMedia.about[0]} variant="team-photo" />
 </section>

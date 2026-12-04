@@ -1,10 +1,10 @@
 ---
 import {url} from '../utils/site.mjs';
-import {reviewEnabled} from '../utils/review.mjs';
+import {mediaEnabled} from '../utils/review.mjs';
 import BrandBackdrop from './BrandBackdrop.astro';
 const {title, eyebrow, intro, parent} = Astro.props;
 ---
-<header class:list={['page-head',{'has-brand-backdrop':reviewEnabled}]}>
+<header class:list={['page-head',{'has-brand-backdrop':mediaEnabled}]}>
 <BrandBackdrop />
 <div class="wrap"><div class="page-heading-copy">
 {parent && <a class="back" href={url(parent.path)}>‹ {parent.label}</a>}

@@ -1,11 +1,11 @@
 ---
 import {url, period, status} from '../utils/site.mjs';
-import {reviewEnabled, reviewMedia} from '../utils/review.mjs';
+import {mediaEnabled, reviewMedia} from '../utils/review.mjs';
 import ReviewImage from './ReviewImage.astro';
 import UiIcon from './UiIcon.astro';
 const {event}=Astro.props;
 const href=url('eventos/'+event.slug+'/');
-const poster=reviewEnabled && reviewMedia.events[event.slug];
+const poster=mediaEnabled && reviewMedia.events[event.slug];
 const side=event.slug==='i-congreso-trujillano' || ['Cursos','Coloquios'].includes(event.category);
 const square=event.category==='Congresos' && !side;
 ---

@@ -16,7 +16,7 @@ import '../styles/scientific-backdrop.css';
 import ScientificBackdrop from '../components/ScientificBackdrop.astro';
 import UiIcon from '../components/UiIcon.astro';
 import ReviewImage from '../components/ReviewImage.astro';
-import {reviewEnabled, reviewMedia, reviewHref} from '../utils/review.mjs';
+import {reviewEnabled, mediaEnabled, reviewMedia, reviewHref} from '../utils/review.mjs';
 import {name, university, faculty, address, email, url} from '../utils/site.mjs';
 import {pageSeo} from '../utils/seo.mjs';
 const {title, description = name, section = '', lang = 'es'} = Astro.props;
@@ -69,14 +69,14 @@ try {
 <meta name="twitter:card" content="summary_large_image" />
 </>}
 {canonical && !relative && verification && <meta name="google-site-verification" content={verification} />}
-<link rel="icon" type={reviewEnabled ? "image/png" : "image/svg+xml"} href={reviewEnabled ? reviewHref(reviewMedia.icon) : url("favicon.svg")} />
+<link rel="icon" type={mediaEnabled ? "image/png" : "image/svg+xml"} href={mediaEnabled ? reviewHref(reviewMedia.icon) : url("favicon.svg")} />
 <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replace(/</g,'\\u003c')} />
 </head>
 <body>
 <a class="skip" href="#contenido">{en?"Skip to content":"Saltar al contenido"}</a>
 <div class="institution"><div class="wrap institution-inner"><a href="https://www.unitru.edu.pe/">{university}</a><span>{en?"Trujillo, Peru":"Trujillo, Perú"}</span></div></div>
 <header class="site-head"><div class="wrap head-inner">
-<a class="brand" href={url(localizedPath("",lang))} aria-label={en?"GRACOCC, home":"GRACOCC, inicio"}>{reviewEnabled ? <ReviewImage file={reviewMedia.icon} variant="site-logo" decorative priority /><strong>GRACOCC</strong> : <><img src={url('favicon.svg')} alt="" width="42" height="42" /><strong>GRACOCC</strong></>}</a>
+<a class="brand" href={url(localizedPath("",lang))} aria-label={en?"GRACOCC, home":"GRACOCC, inicio"}>{mediaEnabled ? <ReviewImage file={reviewMedia.icon} variant="site-logo" decorative priority /><strong>GRACOCC</strong> : <><img src={url('favicon.svg')} alt="" width="42" height="42" /><strong>GRACOCC</strong></>}</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>{en?"Menu":"Menú"} <span aria-hidden="true">☰</span></button>
 <nav id="nav" aria-label={en?"Main navigation":"Navegación principal"}>{nav.map(([path,label,key]) => <a href={url(path)} aria-current={section === key ? "page" : undefined}>{label}</a>)}
 </nav>

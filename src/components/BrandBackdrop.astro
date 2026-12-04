@@ -1,4 +1,4 @@
 ---
-import {reviewEnabled, reviewHref, reviewMedia} from '../utils/review.mjs';
+import {mediaEnabled, reviewHref, reviewMedia} from '../utils/review.mjs';
 ---
-{reviewEnabled && <img class="brand-backdrop" src={reviewHref(reviewMedia.backdrop)} alt="" width="2048" height="1152" fetchpriority="high" />}
+{mediaEnabled && <img class="brand-backdrop" src={reviewHref(reviewMedia.backdrop)} alt="" width="2048" height="1152" fetchpriority="high" />}

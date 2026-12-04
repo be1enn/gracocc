@@ -1,9 +1,9 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-node -e "const [m,n]=process.versions.node.split('.').map(Number);process.exit(m>22||(m===22&&n>=22)?0:1)" >nul 2>&1
+node -e "const [m,n]=process.versions.node.split('.').map(Number);process.exit(m===26&&n>=14?0:1)" >nul 2>&1
 if errorlevel 1 (
-  echo Instala Node.js 24 LTS y vuelve a ejecutar este archivo.
+  echo Instala Node.js 26 LTS, version 26.14.0 o posterior de la rama 26.x y vuelve a ejecutar este archivo.
   pause
   exit /b 1
 )

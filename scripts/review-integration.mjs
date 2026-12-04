@@ -7,13 +7,13 @@ const archive=fileURLToPath(new URL('../migration/review/',import.meta.url));
 const mime={jpg:'image/jpeg',png:'image/png',pdf:'application/pdf'};
 const prefix='assets/revision/';
 
-export function reviewIntegration(base) {
+export function reviewIntegration(base, { review }) {
   const localPrefix=base.replace(/\/$/,'')+'/'+prefix;
   return {
     name:'gracocc-review',
     hooks:{
       'astro:config:setup':({injectRoute,updateConfig})=>{
-        injectRoute({pattern:'/revision-recursos',entrypoint:'./src/review/gallery.astro'});
+        if (review) injectRoute({pattern:'/revision-recursos',entrypoint:'./src/review/gallery.astro'});
         updateConfig({vite:{plugins:[{
           name:'gracocc-review-media',
           configureServer(server){
@@ -23,7 +23,7 @@ export function reviewIntegration(base) {
               if(!path.startsWith(mount)) return next();
               const file=path.slice(mount.length);
               const match=file.match(/^[a-f0-9]{64}\.(jpg|png|pdf)$/);
-              if(!match){res.writeHead(404).end();return;}
+              if(!match || (!review && match[1]==='pdf')){res.writeHead(404).end();return;}
               const target=join(archive,file);
               let size;
               try{size=(await stat(target)).size;}catch{res.writeHead(404).end();return;}
@@ -34,7 +34,7 @@ export function reviewIntegration(base) {
           },
         }]}});
       },
-      'astro:build:done':async ({dir})=>cp(archive,new URL(prefix,dir),{recursive:true}),
+      'astro:build:done':async ({dir})=>cp(archive,new URL(prefix,dir),{recursive:true,filter: path => review || !path.endsWith('.pdf')}),
     },
   };
 }

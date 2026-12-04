@@ -4,7 +4,7 @@ Sitio estático en Astro para el Grupo de Investigación Consolidado en Gravitac
 
 ## Revisión local en Windows
 
-Extrae todo el ZIP en una carpeta y abre INICIAR.bat. Con Node.js 24 LTS y npm instalados, instala las dependencias en el primer inicio, inicia Astro en 127.0.0.1 y abre el navegador. El primer inicio necesita conexión al registro npm.
+Extrae todo el ZIP en una carpeta y abre INICIAR.bat. Con Node.js 26 LTS (26.14.0 o posterior dentro de 26.x) y npm 11 instalados, instala las dependencias en el primer inicio, inicia Astro en 127.0.0.1 y abre el navegador. El primer inicio necesita conexión al registro npm.
 
 La carpeta dist incluida contiene la compilación estática de revisión. Con las dependencias instaladas, se puede abrir con npm run preview. Montserrat y Poppins se sirven mediante los WOFF2 locales de dist. Conserva el proyecto en una carpeta antes de editarlo con Visual Studio Code.
 
@@ -12,7 +12,7 @@ Consulta [los permisos de los originales](migration/review-permissions.md). Para
 
 ## Desarrollo
 
-Instala Node.js 24 y ejecuta estos comandos desde el repositorio.
+Instala la versión LTS de Node.js indicada en `.node-version` (incluye npm 11) y ejecuta estos comandos desde el repositorio.
 
 ```sh
 npm ci --install-strategy=shallow
@@ -50,7 +50,7 @@ Añade antiguos integrantes confirmados en `src/content/former-members.json` con
 
 Los colores se centralizan en `src/styles/palette.css` y su procedencia figura en [el sistema visual](migration/visual.md). Montserrat y Poppins se empaquetan como WOFF2 desde Fontsource. Las licencias OFL se incluyen en `public/assets/fonts/`.
 
-En la compilación normal, el símbolo editorial temporal se sirve como `public/favicon.svg`. Con el visto bueno institucional, coloca el logotipo oficial en `public/assets/images/branding/` y actualiza su referencia, dimensiones y texto alternativo en `src/layouts/Base.astro`. El componente `LocalImage.astro` acepta dimensiones y variantes responsivas.
+La compilación de producción sirve las 37 imágenes originales, incluidos los logotipos, el fondo, los retratos y los afiches. Incluye los PNG y JPG de `migration/review/` al subir el código a GitHub. Astro los copia a `dist/assets/revision/`, y las páginas usan rutas que respetan `SITE_BASE`. El inventario y el estado de los permisos están documentados en [el registro de recursos](migration/review-permissions.md).
 
 Para reproducir la auditoría, instala Chromium y ejecuta `npm run scrape` seguido de `npm run assets`. Las capturas, copias de revisión y sus permisos se gestionan fuera de `public/`. El inventario registra la procedencia y el hash de cada archivo. Para preparar imágenes aprobadas, añade su hash y nombre ASCII a `migration/approved-assets.json` y ejecuta `npm run optimize`.
 
@@ -72,4 +72,4 @@ Consulta [el informe de migración](migration/audit.md), [el inventario](migrati
 
 La compilación sin `SITE_URL` sirve para revisar la versión de producción antes de conocer su URL pública. Define el origen HTTPS real con `SITE_URL` y el subdirectorio con `SITE_BASE` antes de publicar. El workflow de Pages obtiene ambos valores automáticamente. Para Search Console, configura `GOOGLE_SITE_VERIFICATION` en las variables de Actions y envía el sitemap tras verificar la propiedad. Consulta la [auditoría final](migration/auditoria-produccion.md).
 
-El ZIP público incluye únicamente los recursos que pueden distribuirse con el sitio. Para habilitar la revisión de originales en privado, conserva o recupera `migration/review/` desde la entrega de revisión.
+El ZIP actualizado incluye las 37 imágenes para la compilación pública. La galería de auditoría y el PDF de la resolución se conservan en el entorno de revisión local. Se puede compilar una versión sin los originales con `GRACOCC_PUBLIC_IMAGES=0`.
