@@ -1,0 +1,31 @@
+{
+  "name": "gracocc-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/validate-content.mjs && astro build",
+    "preview": "astro preview",
+    "validate": "node scripts/validate-content.mjs",
+    "scrape": "node scripts/scrape.mjs",
+    "assets": "node scripts/download-assets.mjs",
+    "optimize": "node scripts/optimize-assets.mjs",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "astro": "^5.18.0",
+    "@astrojs/sitemap": "^3.7.0",
+    "sharp": "^0.34.5",
+    "zod": "^3.25.0",
+    "@fontsource-variable/montserrat": "^5.2.0",
+    "@fontsource/poppins": "^5.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@axe-core/playwright": "^4.11.0"
+  }
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "slug": "interacting-ricci-type-holographic-dark-energy",
+    "title": "Interacting Ricci-Type Holographic Dark Energy and Dark Sector Couplings",
+    "authors": [
+      "Carlos Rodriguez-Benites",
+      "Sergio Santa-María",
+      "Nelson Mechán-Zurita",
+      "Kenyi Llauce-Baldera",
+      "Arnhol Campos-Bocanegra",
+      "Cristhian Nunura-Cotrina",
+      "Manuel Gonzales-Hernandez",
+      "Vaukelyn Viloria-León",
+      "Moises Barrios-Cespedes",
+      "Fredy Medina-Gamboa",
+      "Antonio Rivasplata-Mendoza"
+    ],
+    "year": 2026,
+    "journal": "Physics",
+    "type": "Artículo de revista",
+    "area": "Cosmología",
+    "doi": "10.3390/physics8010024",
+    "link": "https://www.mdpi.com/2624-8174/8/1/24",
+    "source": "https://www.mdpi.com/2624-8174/8/1/24",
+    "abstract": "El estudio contrasta tres modelos de interacción entre materia oscura y energía oscura holográfica de tipo Ricci usando mediciones de cronómetros cósmicos y supernovas de tipo Ia.",
+    "featured": true,
+    "members": [
+      "carlos-edgardo-rodriguez-benites",
+      "sergio-santa-maria-linarez",
+      "fredy-medina-gamboa"
+    ],
+    "affiliation": "GRACOCC (Gravitación, Cosmología, Campos y Cuerdas) Research Group, Universidad Nacional de Trujillo",
+    "affiliatedAuthors": [
+      "Carlos Rodriguez-Benites",
+      "Sergio Santa-María",
+      "Nelson Mechán-Zurita",
+      "Kenyi Llauce-Baldera",
+      "Arnhol Campos-Bocanegra",
+      "Cristhian Nunura-Cotrina",
+      "Manuel Gonzales-Hernandez",
+      "Vaukelyn Viloria-León",
+      "Moises Barrios-Cespedes",
+      "Fredy Medina-Gamboa"
+    ]
+  },
+  {
+    "slug": "interacting-dark-energy-rastall-gravity",
+    "title": "Cosmological dynamics of interacting dark matter-dark energy in generalized Rastall gravity",
+    "authors": [
+      "Manuel Gonzalez-Espinoza",
+      "Ramón Herrera",
+      "Giovanni Otalora",
+      "Carlos Ríos-Morales",
+      "Carlos Rodriguez-Benites"
+    ],
+    "year": 2026,
+    "journal": "Nuclear Physics B",
+    "type": "Artículo de revista",
+    "area": "Cosmología",
+    "doi": "10.1016/j.nuclphysb.2026.117563",
+    "arxiv": "https://arxiv.org/abs/2511.14089",
+    "link": "https://repo.scoap3.org/records/108777",
+    "source": "https://repo.scoap3.org/records/108777",
+    "affiliation": "GRACOCC & OASIS research groups, Universidad Nacional de Trujillo",
+    "affiliatedAuthors": [
+      "Carlos Rodriguez-Benites"
+    ],
+    "members": [
+      "carlos-edgardo-rodriguez-benites",
+      "manuel-alberto-gonzalez-espinoza"
+    ]
+  },
+  {
+    "slug": "cosmological-dynamics-interacting-scalar-torsion",
+    "title": "Cosmological dynamics in interacting scalar-torsion f(T, ϕ) gravity: Investigating energy and momentum couplings",
+    "authors": [
+      "Carlos Rodriguez-Benites",
+      "Manuel Gonzalez-Espinoza",
+      "Giovanni Otalora",
+      "Manuel Alva-Morales"
+    ],
+    "year": 2025,
+    "journal": "Physical Review D",
+    "type": "Artículo de revista",
+    "area": "Gravitación",
+    "doi": "10.1103/PhysRevD.111.043506",
+    "link": "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.111.043506",
+    "source": "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.111.043506",
+    "abstract": "El trabajo analiza la evolución de un campo escalar acoplado a la torsión gravitatoria y su intercambio de energía y momento con la materia oscura fría.",
+    "featured": true,
+    "members": [
+      "carlos-edgardo-rodriguez-benites",
+      "manuel-alberto-gonzalez-espinoza",
+      "manuel-alva-morales"
+    ],
+    "affiliation": "GRACOCC and OASIS Research Groups, Universidad Nacional de Trujillo",
+    "affiliatedAuthors": [
+      "Carlos Rodriguez-Benites",
+      "Manuel Alva-Morales"
+    ],
+    "arxiv": "https://arxiv.org/abs/2408.14614"
+  },
+  {
+    "slug": "revisiting-interacting-vector-like-dark-energy",
+    "title": "Revisiting the dynamics of interacting vector-like dark energy",
+    "authors": [
+      "Carlos Rodriguez-Benites",
+      "Manuel Gonzalez-Espinoza",
+      "Giovanni Otalora",
+      "Manuel Alva-Morales"
+    ],
+    "year": 2024,
+    "journal": "The European Physical Journal C",
+    "type": "Artículo de revista",
+    "area": "Cosmología",
+    "doi": "10.1140/epjc/s10052-024-12613-z",
+    "link": "https://doi.org/10.1140/epjc/s10052-024-12613-z",
+    "source": "https://link.springer.com/article/10.1140/epjc/s10052-024-12613-z",
+    "arxiv": "https://arxiv.org/abs/2311.02397",
+    "abstract": "El artículo estudia cómo la interacción entre energía oscura de tipo vectorial y materia oscura afecta la expansión cósmica y contrasta sus resultados con observaciones.",
+    "members": [
+      "carlos-edgardo-rodriguez-benites",
+      "manuel-alberto-gonzalez-espinoza",
+      "manuel-alva-morales"
+    ],
+    "affiliation": "GRACOCC and OASIS Research Groups, Universidad Nacional de Trujillo",
+    "affiliatedAuthors": [
+      "Carlos Rodriguez-Benites",
+      "Manuel Alva-Morales"
+    ]
+  }
+]

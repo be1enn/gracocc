@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import calls from '../content/calls.json';
+import {dateLabel,limaDay} from '../utils/site.mjs';
+
+const today=limaDay();
+const active=calls.filter(call=>call.start<=today && today<=call.end).sort((a,b)=>a.end.localeCompare(b.end));
+---
+<Base title="Convocatorias" description="Oportunidades académicas de GRACOCC.">
+<PageHead title="Convocatorias" intro="Oportunidades académicas de GRACOCC." />
+<section class="wrap band">
+<p id="sin-convocatorias" hidden={active.length>0}>En este momento no hay convocatorias vigentes publicadas.</p>
+<div class="grid">
+{active.map(call=><article class="card" data-call-end={call.end}>
+<p class="meta">{call.category} · Hasta el {dateLabel(call.end)}</p>
+<h2><a href={call.link}>{call.title}</a></h2>
+<p>{call.summary}</p>
+</article>)}
+</div>
+</section>
+</Base>
+<script>
+import {limaDay} from '../utils/site.mjs';
+const calls=[...document.querySelectorAll<HTMLElement>('[data-call-end]')];
+const empty=document.querySelector<HTMLElement>('#sin-convocatorias');
+const today=limaDay();
+for (const call of calls) {
+  if (call.dataset.callEnd && call.dataset.callEnd<today) call.hidden=true;
+}
+if(empty) empty.hidden=calls.some(call=>!call.hidden);
+</script>

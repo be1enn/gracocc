@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import EventCard from '../../components/EventCard.astro';
+import events from '../../content/events.json';
+const groups = [...new Set(events.map(e=>e.category))];
+---
+<Base title="Eventos" section="eventos/" description="Congresos, conferencias, cursos y coloquios de GRACOCC.">
+<PageHead title="Eventos" intro="Congresos, conferencias, cursos y coloquios de GRACOCC." />
+<div class="wrap band flow">{groups.map(group=><section><h2>{group}</h2><div class="event-grid">{events.filter(e=>e.category===group).sort((a,b)=>(b.start||'').localeCompare(a.start||'')).map(event=><EventCard event={event} />)}</div></section>)}</div>
+</Base>

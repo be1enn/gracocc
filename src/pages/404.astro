@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import {url} from '../utils/site.mjs';
+
+---
+<Base title="Página no encontrada" description="Es posible que la dirección haya cambiado durante la migración." section="404/">
+<PageHead title="Página no encontrada" intro="Es posible que la dirección haya cambiado durante la migración." />
+<section class="wrap band"><a class="button" href={url()}>Volver al inicio</a></section>
+</Base>

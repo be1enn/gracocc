@@ -1,0 +1,19 @@
+:root{
+  --primary:#101b42;
+  --secondary:#25469a;
+  --accent:#214bb7;
+  --bg:#ffffff;
+  --alt:#f5f7fd;
+  --pale:#eaf0ff;
+  --text:#151d32;
+  --muted:#394663;
+  --border:#b8c6e6;
+  --hero-ink:#edf3ff;
+  --line-dark:#758bc0;
+  --graphic-ink:#c3d5ff;
+  --highlight:#ffcb74;
+  --highlight-hover:#ffdd9f;
+  --warm-bg:#fff0d3;
+  --warm-ink:#783600;
+  --shadow:0 2px 0 #b8c6e6;
+}

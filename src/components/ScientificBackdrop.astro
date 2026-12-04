@@ -1,0 +1,72 @@
+<div class="scientific-backdrop" aria-hidden="true">
+  <svg class="scientific-rail scientific-rail--left" data-scientific-rail focusable="false">
+    <defs>
+      <pattern id="scientific-geometry" width="240" height="720" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" stroke-width="1.3">
+          <g transform="translate(92 190)">
+            <circle r="68"/><circle r="47"/><circle r="24"/>
+            <path d="M-95 0H95M0-95V95" stroke-dasharray="2 6"/>
+            <path d="M-77 45C-55 14 18-55 69-58M-65 64C-38 20 30-20 83-28"/>
+          </g>
+          <g transform="translate(106 510)">
+            <path d="M0-75 66-36v76L0 79-66 40v-76ZM0-75V3m0 0L66-36M0 3l-66-39M0 3v76m-66-39L66-36M66 40-66-36"/>
+            <circle r="4" fill="currentColor"/>
+          </g>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#scientific-geometry)"/>
+  </svg>
+  <svg class="scientific-rail scientific-rail--right" data-scientific-rail focusable="false">
+    <defs>
+      <pattern id="scientific-fields" width="245" height="780" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" stroke-width="1.3">
+          <g transform="translate(117 280)">
+            <path d="M-91 0H91M-75-60v120m30-120v120m30-120v120m30-120v120m30-120v120m30-120v120" stroke-dasharray="2 6"/>
+            <path d="M-90 0c15 0 21-49 39-49s27 98 51 98 32-98 51-98S76 0 90 0"/>
+            <path d="M-90 0c15 0 21 30 39 30s27-60 51-60 32 60 51 60S76 0 90 0"/>
+          </g>
+          <g transform="translate(130 650)">
+            <circle r="70"/><ellipse rx="70" ry="32"/><ellipse rx="32" ry="70"/>
+            <path d="M-70 0H70M0-70V70M-50-50 50 50m0-100L-50 50" stroke-dasharray="3 5"/>
+            <circle r="7" fill="currentColor"/>
+          </g>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#scientific-fields)"/>
+  </svg>
+</div>
+<script>
+const layer = document.querySelector<HTMLElement>('.scientific-backdrop');
+if (layer) {
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  let pointerX = 0;
+  let pointerY = 0;
+  let frame = 0;
+
+  const paint = () => {
+    frame = 0;
+    if (preference.matches) return;
+    layer.style.setProperty('--science-x', pointerX.toFixed(2) + 'px');
+    layer.style.setProperty('--science-y', pointerY.toFixed(2) + 'px');
+    layer.style.setProperty('--science-scroll', (32 * Math.sin(scrollY / 420)).toFixed(2) + 'px');
+  };
+  const update = () => {
+    if (!preference.matches && !frame) frame = requestAnimationFrame(paint);
+  };
+  addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || preference.matches) return;
+    pointerX = (event.clientX / Math.max(innerWidth,1) - 0.5) * 30;
+    pointerY = (event.clientY / Math.max(innerHeight,1) - 0.5) * 24;
+    update();
+  }, {passive:true});
+  document.documentElement.addEventListener('pointerleave', () => {
+    pointerX = pointerY = 0;
+    update();
+  });
+  addEventListener('scroll', update, {passive:true});
+  preference.addEventListener('change', update);
+  update();
+}
+</script>

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ReviewImage from '../../components/ReviewImage.astro';
+import {reviewMedia} from '../../utils/review.mjs';
+import members from '../../content/members.json';
+import UiIcon from '../../components/UiIcon.astro';
+import {url} from '../../utils/site.mjs';
+import MemberPapers from '../../components/MemberPapers.astro';
+export function getStaticPaths(){return members.map(member=>({params:{slug:member.slug},props:{member}}));}
+const {member}=Astro.props;
+const links=[['ORCID',member.orcid],['Google Scholar',member.scholar],['arXiv',member.arxiv],['CTI Vitae',member.cti]].filter(([,href])=>href);
+---
+<Base title={member.name} section="miembros/" description={[member.degree,member.institution].filter(Boolean).join(' · ')} schema={{'@type':'Person',name:member.name,affiliation:{'@type':'Organization',name:member.institution}}}>
+<PageHead title={member.name} eyebrow={member.category} intro={member.degree} parent={{path:'miembros/',label:'Miembros'}} />
+<section class="wrap band"><div class="prose flow"><ReviewImage file={reviewMedia.members[member.slug]} variant="review-portrait" />
+<p>{member.institution}{member.role && <><br />{member.role}</>}</p>
+{member.areas && <section><h2>Áreas de investigación</h2><p>{member.areas}</p></section>}
+{member.email && <p><a href={'mailto:'+member.email}>{member.email}</a></p>}
+{links.length>0 && <ul class="profile-links">{links.map(([label,href])=><li><a class="icon-link" href={href}>{label==='ORCID' && <UiIcon name="orcid" size={20} />}{label}{label==='ORCID' && <span>{href.split('/').at(-1)}</span>}</a></li>)}</ul>}
+<MemberPapers {member} />
+</div></section>
+</Base>

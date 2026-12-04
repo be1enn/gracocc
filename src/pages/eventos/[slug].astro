@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ReviewImage from '../../components/ReviewImage.astro';
+import {reviewEnabled,reviewMedia} from '../../utils/review.mjs';
+import events from '../../content/events.json';
+import {period,status} from '../../utils/site.mjs';
+export function getStaticPaths(){return events.map(event=>({params:{slug:event.slug},props:{event}}));}
+const {event}=Astro.props;
+const schema=event.start && {'@type':'Event',name:event.title,startDate:event.start,endDate:event.end || undefined,url:Astro.site && new URL(Astro.url.pathname,Astro.site).href};
+---
+<Base title={event.title} description={event.summary} section="eventos/" schema={schema}>
+<PageHead title={event.title} eyebrow={event.category} intro={period(event)} parent={{path:'eventos/',label:'Eventos'}} />
+<section class:list={["wrap","band",{"event-detail":reviewEnabled && reviewMedia.events[event.slug]}]}><div class="prose flow">
+<p class="meta"><span class="event-status" data-status={status(event)} data-start={event.start} data-end={event.end} data-end-month={event.endMonth}>{status(event)}</span>{event.place && ' · '+event.place}</p>
+{event.summary && <p>{event.summary}</p>}
+{event.blocks?.map(({title,items})=><section><h2>{title}</h2><ul>{items.map(item=><li>{item}</li>)}</ul></section>)}
+{(event.link || event.resources?.length) && <section><h2>Enlaces oficiales</h2><ul>
+{event.link && <li><a href={event.link}>Sitio oficial del evento</a></li>}
+{event.resources?.map(resource=><li><a href={resource.href}>{resource.label}</a></li>)}
+</ul></section>}
+</div><ReviewImage file={reviewMedia.events[event.slug]} variant="review-poster" originalLink /></section>
+</Base>

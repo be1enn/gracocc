@@ -1,0 +1,14 @@
+---
+import papers from '../content/publications.json';
+import CitationLinks from './CitationLinks.astro';
+import {localizedPath} from '../i18n/config.mjs';
+import {url} from '../utils/site.mjs';
+const {member,lang='es'}=Astro.props;
+const entries=papers.filter(item=>item.members?.includes(member.slug)).sort((a,b)=>b.year-a.year);
+---
+<section>
+<h2>{lang==='en'?'Linked publications':'Publicaciones vinculadas'}</h2>
+{entries.length ? <ul class="profile-publications">
+  {entries.map(item=><li><a href={url(localizedPath('publicaciones',lang)+'#'+item.slug)}>{item.title}</a><br /><span class="meta">{item.journal} · {item.year}</span><CitationLinks {item} {lang} /></li>)}
+</ul> : <p>{lang==='en'?'No publications in this catalogue are currently linked to this profile.':'Todavía no hay publicaciones del catálogo vinculadas a este perfil.'}</p>}
+</section>

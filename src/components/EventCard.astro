@@ -1,0 +1,21 @@
+---
+import {url, period, status} from '../utils/site.mjs';
+import {reviewEnabled, reviewMedia} from '../utils/review.mjs';
+import ReviewImage from './ReviewImage.astro';
+import UiIcon from './UiIcon.astro';
+const {event}=Astro.props;
+const href=url('eventos/'+event.slug+'/');
+const poster=reviewEnabled && reviewMedia.events[event.slug];
+const side=event.slug==='i-congreso-trujillano' || ['Cursos','Coloquios'].includes(event.category);
+const square=event.category==='Congresos' && !side;
+---
+<article class:list={['card','event-card',{'event-side':poster && side,'event-square':poster && square}]}>
+  <ReviewImage file={poster} variant="event-thumbnail" />
+  <div class="event-card-copy">
+    <p class="meta">{event.category} · <span class="event-status" data-status={status(event)} data-start={event.start} data-end={event.end} data-end-month={event.endMonth}>{status(event)}</span></p>
+    <h3><a href={href}>{event.title}</a></h3>
+    <p>{period(event)}</p>
+    {event.place && <p>{event.place}</p>}
+    <a class="text-link event-link" href={href} aria-label={'Ver ficha de '+event.title}>Ver ficha <UiIcon name="arrow" size={18} /></a>
+  </div>
+</article>

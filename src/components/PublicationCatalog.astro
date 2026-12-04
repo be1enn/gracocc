@@ -1,0 +1,54 @@
+---
+import publications from '../content/publications.json';
+import CitationLinks from './CitationLinks.astro';
+import members from '../content/members.json';
+import {localizedPath} from '../i18n/config.mjs';
+import {url} from '../utils/site.mjs';
+import {areasEn,summariesEn} from '../i18n/english.mjs';
+const {lang='es'}=Astro.props;
+const en=lang==='en';
+const years=[...new Set(publications.map(item=>item.year))].sort((a,b)=>b-a);
+const authors=[...new Set(publications.flatMap(item=>item.affiliatedAuthors))].sort((a,b)=>a.localeCompare(b,'es'));
+const areas=[...new Set(publications.map(item=>item.area))].sort((a,b)=>a.localeCompare(b,'es'));
+---
+<section class="wrap band" lang={lang} data-publication-catalog><div class="flow">
+<form class="filters" id="filters" hidden>
+<label>{en?"Search":"Búsqueda"}<input type="search" name="search" placeholder={en?"Title, author or DOI":"Título, autor o DOI"} /></label>
+<label>{en?"Year":"Año"}<select name="year"><option value="">{en?"All":"Todos"}</option>{years.map(year=><option>{year}</option>)}</select></label>
+<label>{en?"Author":"Autor"}<select name="author"><option value="">{en?"All":"Todos"}</option>{authors.map(author=><option>{author}</option>)}</select></label>
+<label>{en?"Area":"Área"}<select name="area"><option value="">{en?"All":"Todas"}</option>{areas.map(area=>en?<option value={area}>{areasEn[area]}</option>:<option>{area}</option>)}</select></label>
+</form>
+<p id="results" role="status">{publications.length ? '' : (en?'No verified publications are available yet.':'El catálogo institucional aún no tiene publicaciones verificadas.')}</p>
+<div class="flow">{publications.map(item=><article class="card publication" id={item.slug} data-year={item.year} data-authors={JSON.stringify(item.affiliatedAuthors)} data-search={[item.title,item.doi,...item.affiliatedAuthors].filter(Boolean).join(" ")} data-area={item.area}>
+<h2>{item.title}</h2><p>{item.authors.join(', ')}</p><p>{[item.year,item.journal,en?(item.type==="Prepublicación"?"Preprint":"Journal article"):item.type,en?areasEn[item.area]:item.area].filter(Boolean).join(' · ')}</p>
+{(en?summariesEn[item.slug]:item.abstract) && <p>{en?summariesEn[item.slug]:item.abstract}</p>}
+<p class="meta">{item.affiliation}. {en?"Authors with this affiliation:":"Autores con esta afiliación:"} {item.affiliatedAuthors.join(', ')}. <a href={item.source}>{en?"View source":"Consultar fuente"}</a></p>
+<p>{item.doi && <a href={'https://doi.org/'+item.doi}>DOI {item.doi}</a>}{item.link && <> · <a href={item.link}>{en?"Article":"Artículo"}</a></>}{item.arxiv && <> · <a href={item.arxiv}>arXiv</a></>}</p>
+{item.members?.length>0 && <div class="publication-profiles"><span>{en?'Linked profiles':'Perfiles vinculados'}</span>
+{members.filter(member=>item.members.includes(member.slug)).map(member=><a href={url(localizedPath('miembros/'+member.slug,lang))}>{member.name}</a>)}
+</div>}
+<CitationLinks {item} {lang} /></article>)}</div>
+</div></section>
+<script>
+import {matchesPublication} from '../utils/publications.mjs';
+const form=document.querySelector<HTMLFormElement>('#filters');
+const cards=[...document.querySelectorAll<HTMLElement>('.publication')];
+const results=document.querySelector<HTMLElement>('#results');
+if(form && results && cards.length){
+  form.hidden=false;
+  function update(){
+    if(!form || !results) return;
+    const criteria=Object.fromEntries(new FormData(form));
+    let count=0;
+    for (const card of cards){
+      const item={text:card.dataset.search,year:card.dataset.year,authors:JSON.parse(card.dataset.authors||'[]'),area:card.dataset.area};
+      card.hidden=!matchesPublication(item,criteria);
+      if(!card.hidden) count++;
+    }
+    results.textContent=document.documentElement.lang==='en' ? (count===1?'1 publication':count?count+' publications':'No publications found.') : count ? (count===1?'1 publicación':count+' publicaciones') : 'No se encontraron publicaciones.';
+  }
+  form.addEventListener('input',update);
+  form.addEventListener('submit',event=>event.preventDefault());
+  update();
+}
+</script>

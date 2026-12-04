@@ -1,0 +1,7 @@
+---
+import {url} from '../utils/site.mjs';
+const {src,alt,width,height,variants=[],sizes='100vw',priority=false}=Astro.props;
+---
+<img src={url(src)} alt={alt} width={width} height={height}
+  srcset={variants.length ? variants.map(item=>url(item.src)+' '+item.width+'w').join(', ') : undefined}
+  sizes={variants.length ? sizes : undefined} loading={priority?'eager':'lazy'} decoding="async" />

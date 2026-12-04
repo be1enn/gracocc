@@ -1,0 +1,27 @@
+.front-cover,.has-brand-backdrop{position:relative;isolation:isolate}
+.brand-backdrop{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 53%;pointer-events:none;filter:brightness(.65)}
+.front-cover.has-brand-backdrop,.page-head.has-brand-backdrop{background:var(--primary);color:white}
+.front-cover .front-hero{display:block}
+.front-cover.has-brand-backdrop .front-hero{padding-block:clamp(2.2rem,4vw,4.6rem)}
+.front-cover.has-brand-backdrop .front-copy{text-align:center}
+.front-copy .hero-brand{max-width:min(72%,32rem);margin:clamp(2rem,5.3vw,4.75rem) auto}
+.hero-brand img{width:100%;height:auto}
+.front-cover .kicker{justify-content:flex-start;text-align:left}
+.front-cover.has-brand-backdrop .actions{justify-content:center}
+.front-cover.has-brand-backdrop .front-deck{color:white;margin-inline:auto;max-width:50ch}
+.front-cover.has-brand-backdrop .kicker span{background:var(--highlight)}
+.front-cover.has-brand-backdrop :is(.kicker,.front-deck,.text-link),.page-head.has-brand-backdrop .page-heading-copy{text-shadow:0 1px 3px #080b18,0 2px 5px #080b18}
+.front-cover.has-brand-backdrop .button{background:var(--highlight);color:var(--primary);border-color:var(--highlight)}
+.front-cover.has-brand-backdrop .button:hover{background:var(--highlight-hover)}
+.has-brand-backdrop :is(a,button):focus-visible{outline-color:white}
+.page-head.has-brand-backdrop .wrap{border:0;padding:0}
+.page-head.has-brand-backdrop .page-heading-copy{max-width:min(100%,55rem)}
+.page-head.has-brand-backdrop :is(h1,.intro){color:white}
+.site-logo{display:grid;place-items:center;width:3.6rem;height:3rem}
+.site-logo img{width:100%;height:100%;object-fit:contain;filter:brightness(0)}
+@media(max-width:650px){
+  .front-cover.has-brand-backdrop .front-hero{padding-block:1.15rem 2.5rem}
+  .front-cover.has-brand-backdrop .actions{gap:.55rem}
+  .page-head.has-brand-backdrop{padding-bottom:3rem}
+  .brand-backdrop{object-position:47% center}
+}

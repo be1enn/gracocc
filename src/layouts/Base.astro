@@ -1,0 +1,138 @@
+---
+import '@fontsource-variable/montserrat';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '../styles/site.css';
+import '../styles/review.css';
+import '../styles/editorial.css';
+import '../styles/brand-backdrop.css';
+import '../styles/sections.css';
+import '../styles/features.css';
+import ThemeSwitch from '../components/ThemeSwitch.astro';
+import {alternatePath,labels,localizedPath,navigation} from '../i18n/config.mjs';
+import {nameEn} from '../i18n/english.mjs';
+import '../styles/scientific-backdrop.css';
+import ScientificBackdrop from '../components/ScientificBackdrop.astro';
+import UiIcon from '../components/UiIcon.astro';
+import ReviewImage from '../components/ReviewImage.astro';
+import {reviewEnabled, reviewMedia, reviewHref} from '../utils/review.mjs';
+import {name, university, faculty, address, email, url} from '../utils/site.mjs';
+import {pageSeo} from '../utils/seo.mjs';
+const {title, description = name, section = '', lang = 'es'} = Astro.props;
+const footerYear = new Date().toLocaleDateString('es-PE', {year:'numeric',timeZone:'America/Lima'});
+const canonical = !reviewEnabled && Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const en=lang==='en';
+const relative=Astro.url.pathname.slice(url().length).replace(/404\.html$/,'404/');
+const other=alternatePath(en?relative.replace(/^en\/?/,""):relative,lang);
+const switchLang=other!==null && (reviewEnabled || !other.includes('original-resources'));
+const home=canonical && new URL(url(),Astro.site).href;
+const currentPath=en?relative.replace(/^en\/?/,''):relative;
+const {pageTitle,summary,graph}=pageSeo({title,description,lang,path:currentPath,canonical,home});
+const alternateUrl=canonical && switchLang ? new URL(url(other),Astro.site).href : undefined;
+const socialImage=canonical && new URL(url('social-card.png'),Astro.site).href;
+const verification=import.meta.env.GRACOCC_GOOGLE_VERIFICATION;
+const nav=navigation.map(key=>[localizedPath(key,lang),labels(key,lang),key?key+'/':'']);
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8" />
+<script is:inline>
+try {
+ const preference=localStorage.getItem('gracocc-theme');
+ document.documentElement.dataset.theme=preference==='dark'||(preference!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+} catch {}
+</script>
+{(reviewEnabled || Astro.props.noindex) && <meta name="robots" content="noindex, nofollow" />}
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{pageTitle}</title>
+<meta name="description" content={summary} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={summary} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="GRACOCC" />
+<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_PE'} />
+{alternateUrl && <meta property="og:locale:alternate" content={en?'es_PE':'en_US'} />}
+{canonical && <><link rel="canonical" href={canonical} /><meta property="og:url" content={canonical} /></>}
+{alternateUrl && <>
+<link rel="alternate" hreflang={lang} href={canonical} />
+<link rel="alternate" hreflang={en?'es':'en'} href={alternateUrl} />
+<link rel="alternate" hreflang="x-default" href={en?alternateUrl:canonical} />
+</>}
+{socialImage && <>
+<meta property="og:image" content={socialImage} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="GRACOCC · Universidad Nacional de Trujillo" />
+<meta name="twitter:card" content="summary_large_image" />
+</>}
+{canonical && !relative && verification && <meta name="google-site-verification" content={verification} />}
+<link rel="icon" type={reviewEnabled ? "image/png" : "image/svg+xml"} href={reviewEnabled ? reviewHref(reviewMedia.icon) : url("favicon.svg")} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replace(/</g,'\\u003c')} />
+</head>
+<body>
+<a class="skip" href="#contenido">{en?"Skip to content":"Saltar al contenido"}</a>
+<div class="institution"><div class="wrap institution-inner"><a href="https://www.unitru.edu.pe/">{university}</a><span>{en?"Trujillo, Peru":"Trujillo, Perú"}</span></div></div>
+<header class="site-head"><div class="wrap head-inner">
+<a class="brand" href={url(localizedPath("",lang))} aria-label={en?"GRACOCC, home":"GRACOCC, inicio"}>{reviewEnabled ? <ReviewImage file={reviewMedia.icon} variant="site-logo" decorative priority /><strong>GRACOCC</strong> : <><img src={url('favicon.svg')} alt="" width="42" height="42" /><strong>GRACOCC</strong></>}</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>{en?"Menu":"Menú"} <span aria-hidden="true">☰</span></button>
+<nav id="nav" aria-label={en?"Main navigation":"Navegación principal"}>{nav.map(([path,label,key]) => <a href={url(path)} aria-current={section === key ? "page" : undefined}>{label}</a>)}
+</nav>
+<div class="header-tools">
+<a class="header-tool" href={url(localizedPath('buscar',lang))}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>{en?'Search':'Buscar'}</a>
+<ThemeSwitch {lang} />
+{switchLang && <a class="header-tool" href={url(other)} hreflang={en?'es':'en'} lang={en?'es':'en'}>{en?'Español':'English'}</a>}
+</div></div></header>
+<main id="contenido" tabindex="-1"><ScientificBackdrop /><slot /></main>
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="footer-brand" href={url(localizedPath("",lang))}>GRACOCC</a>
+      <p>{en?nameEn:name}</p>
+    </div>
+    <div>
+      <p>{en?"Faculty of Physical and Mathematical Sciences":faculty}<br />{university}</p>
+      <address>{en?address.replace("Perú","Peru"):address}</address>
+    </div>
+    <div class="footer-links">
+      <a class="footer-link" href={'mailto:'+email}><UiIcon name="mail" size={17} />{email}</a>
+      <a class="footer-link" href={url(localizedPath('colaboraciones',lang))}><UiIcon name="collaboration" size={17} />{labels("colaboraciones",lang)}</a>
+      <a class="footer-link" href={url(localizedPath('convocatorias',lang))}><UiIcon name="announcement" size={17} />{labels("convocatorias",lang)}</a>
+    </div>
+  </div>
+  <p class="wrap footer-copyright"><small>&copy; {footerYear} GRACOCC · {university}</small></p>
+</footer>
+<script>
+import { status } from '../utils/site.mjs';
+for (const node of document.querySelectorAll<HTMLElement>('[data-start]')) {
+  const current = status({start: node.dataset.start, end: node.dataset.end, endMonth: node.dataset.endMonth});
+  node.textContent = document.documentElement.lang==='en' ? ({'Finalizado':'Past','En curso':'In progress','Próximo':'Upcoming','Fecha por confirmar':'Date to be confirmed'}[current] || current) : current;
+  node.dataset.status = current;
+}
+const button = document.querySelector<HTMLButtonElement>('.menu');
+const nav = document.querySelector<HTMLElement>('#nav');
+const mobile = matchMedia('(max-width: 850px)');
+if (button && nav) {
+  function sync() {
+    if (!button || !nav) return;
+    button.hidden = !mobile.matches;
+    nav.hidden = mobile.matches;
+    button.setAttribute('aria-expanded','false');
+  }
+  sync();
+  mobile.addEventListener('change', sync);
+  button.addEventListener('click', () => {
+    nav.hidden = !nav.hidden;
+    button.setAttribute('aria-expanded', String(!nav.hidden));
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile.matches && !nav.hidden) {
+      sync();
+      button.focus();
+    }
+  });
+}
+</script>
+</body></html>

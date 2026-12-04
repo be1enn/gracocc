@@ -1,0 +1,14 @@
+---
+const {item,lang='es'}=Astro.props;
+const bare=value=>String(value??'').replace(/[{}\\]/g,char=>({'{':'\\{','}':'\\}','\\':'\\textbackslash{}'}[char])).replace(/[\r\n]+/g,' ');
+const line=value=>String(value??'').replace(/[\r\n]+/g,' ');
+const preprint=item.type==='Prepublicación';
+const fields={title:item.title,author:item.authors.join(' and '),year:item.year,journal:!preprint&&item.journal,doi:item.doi,url:item.link||item.source,...(preprint&&{howpublished:item.journal})};
+const bib='@'+(preprint?'misc':'article')+'{'+item.slug+',\n'+Object.entries(fields).filter(([,v])=>v).map(([k,v])=>'  '+k+' = {'+bare(v)+'}').join(',\n')+'\n}\n';
+const ris=[['TY',preprint?'UNPB':'JOUR'],['TI',item.title],...item.authors.map(a=>['AU',a]),['PY',item.year],['JO',!preprint&&item.journal],['DO',item.doi],['UR',item.link||item.source],['ER','']].filter(([k,v])=>v||k==='ER').map(([k,v])=>k+'  - '+line(v)).join('\r\n')+'\r\n';
+---
+<div class="citation-links" aria-label={lang==='en'?'Export citation':'Exportar cita'}>
+<span>{lang==='en'?'Export citation':'Exportar cita'}</span>
+<a href={'data:application/x-bibtex;charset=utf-8,'+encodeURIComponent(bib)} download={item.slug+'.bib'}>BibTeX</a>
+<a href={'data:application/x-research-info-systems;charset=utf-8,'+encodeURIComponent(ris)} download={item.slug+'.ris'}>RIS</a>
+</div>

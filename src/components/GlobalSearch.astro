@@ -1,0 +1,46 @@
+---
+import {url} from '../utils/site.mjs';
+import {localizedPath} from '../i18n/config.mjs';
+import {searchIndex} from '../utils/search-index.mjs';
+const {lang='es'}=Astro.props;
+const en=lang==='en';
+const entries=searchIndex(lang);
+---
+<section class="wrap band" data-global-search lang={lang}>
+<form class="search-form" action={url(localizedPath('buscar',lang))} role="search">
+  <label>{en?'Search the website':'Buscar en el sitio web'}<input type="search" name="q" placeholder={en?'Member, publication, event…':'Integrante, publicación, evento…'} /></label>
+  <div class="actions"><button class="button" type="submit">{en?'Search':'Buscar'}</button></div>
+</form>
+<p id="search-total" role="status"></p>
+<ul class="search-list">
+{entries.map(e=><li data-search-item data-keywords={e.extra}><a href={e.href}>{e.title}</a><p>{e.description}</p></li>)}
+</ul>
+</section>
+<script>
+const scope=document.querySelector<HTMLElement>('[data-global-search]');
+if(scope){
+ const form=scope.querySelector<HTMLFormElement>('form');
+ const input=scope.querySelector<HTMLInputElement>('input');
+ const count=scope.querySelector('#search-total');
+ const fold=(s:string)=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+ const records=[...scope.querySelectorAll<HTMLElement>('[data-search-item]')].map(el=>({el,text:fold((el.textContent||'')+' '+(el.dataset.keywords||''))}));
+ if(form&&input&&count){
+  input.value=new URLSearchParams(location.search).get('q')||'';
+  const update=()=>{
+   const terms=fold(input.value).trim().split(/\s+/).filter(Boolean);
+   let total=0;
+   for(const record of records){record.el.hidden=!terms.every(term=>record.text.includes(term));if(!record.el.hidden)total++;}
+   count.textContent=scope.lang==='en'?(total===1?'1 result':total+' results'):(total===1?'1 resultado':total+' resultados');
+  };
+  form.addEventListener('submit',event=>{
+   event.preventDefault();
+   const next=new URL(location.href);
+   if(input.value.trim())next.searchParams.set('q',input.value.trim());else next.searchParams.delete('q');
+   history.replaceState(null,'',next);
+   update();
+  });
+  input.addEventListener('input',update);
+  update();
+ }
+}
+</script>

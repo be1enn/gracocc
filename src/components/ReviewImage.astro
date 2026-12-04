@@ -1,0 +1,10 @@
+---
+import LocalImage from './LocalImage.astro';
+import { reviewImage, reviewHref } from '../utils/review.mjs';
+const {file, variant = '', priority = false, decorative = false, originalLink = false, altOverride, lang='es'} = Astro.props;
+const image = reviewImage(file);
+---
+{image && <figure class:list={['review-image',variant]}>
+  <LocalImage src={'assets/revision/'+image.file} width={image.width} height={image.height} alt={decorative?'':altOverride ?? image.alt} {priority} />
+  {originalLink && <figcaption><a href={reviewHref(image.file)} download>{lang==="en"?(altOverride || "Image")+" — original size":image.alt+" en tamaño original"}</a></figcaption>}
+</figure>}

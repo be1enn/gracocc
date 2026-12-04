@@ -1,0 +1,34 @@
+import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import media from '../src/content/review-media.json' with { type:'json' };
+
+const sha256 = data => createHash('sha256').update(data).digest('hex');
+
+test('los 38 originales coinciden con sus hashes y se sirven solo en revisión',async ({page,request,baseURL})=>{
+  const review=process.env.GRACOCC_REVIEW==='1';
+  await page.goto('./');
+  if(!review){
+    await expect(page.locator('img[src*="assets/revision"]')).toHaveCount(0);
+    expect((await request.get('assets/revision/'+media.brand)).status()).toBe(404);
+    expect((await request.get('revision-recursos/')).status()).toBe(404);
+    return;
+  }
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex, nofollow');
+  await expect(page.locator('.site-logo img')).toBeVisible();
+  await expect(page.locator('footer a[href*="revision-recursos"]')).toHaveCount(0);
+  await page.goto('revision-recursos/');
+  await expect(page.locator('.review-gallery img')).toHaveCount(37);
+  const files=[...media.images.map(item=>item.file),media.resolution];
+  await Promise.all(Array.from({length:4},async()=>{
+    while(files.length){
+      const file=files.pop();
+      const expected=file.split('.')[0];
+      const local=await readFile(new URL('../migration/review/'+file,import.meta.url));
+      const response=await fetch(new URL('assets/revision/'+file,baseURL),{signal:AbortSignal.timeout(10000)});
+      expect(response.ok,file).toBe(true);
+      expect(sha256(local),file).toBe(expected);
+      expect(sha256(Buffer.from(await response.arrayBuffer())),file).toBe(expected);
+    }
+  }));
+});

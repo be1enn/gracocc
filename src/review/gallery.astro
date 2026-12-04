@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ReviewImage from '../components/ReviewImage.astro';
+import {reviewMedia,reviewHref} from '../utils/review.mjs';
+---
+<Base title="Recursos originales" noindex>
+<PageHead title="Recursos originales" intro="Material recuperado del sitio anterior para revisión local. Su reutilización pública está pendiente de autorización." />
+<section class="wrap band">
+<p><a href={reviewHref(reviewMedia.resolution)} download>Resolución Vicerrectoral de Investigación N.º 035-2023-VIN-UNT (PDF)</a></p>
+<div class="grid review-gallery">{reviewMedia.images.map(item=><ReviewImage file={item.file} variant="review-tile" originalLink />)}</div>
+</section>
+</Base>
