@@ -42,7 +42,7 @@ Las fichas de miembros y eventos se generan automáticamente. En investigación,
 
 El español es el idioma predeterminado. El inglés está disponible en /en/ y el selector conserva la página o el perfil al cambiar de idioma. Las traducciones de contenido estructurado viven en `src/i18n/english.mjs`. Los nombres institucionales, los títulos bibliográficos y los documentos o afiches originales conservan su denominación o idioma de origen.
 
-El buscador indexa las secciones, perfiles, eventos, publicaciones y datos estructurados del sitio, en el idioma seleccionado. Funciona en el navegador con un índice generado al compilar. El selector de modo oscuro respeta la preferencia del sistema y guarda los cambios manuales en el navegador. El catálogo y los perfiles ofrecen descargas de citas en BibTeX y RIS.
+El buscador indexa las secciones, perfiles, eventos, publicaciones y datos estructurados del sitio, en el idioma seleccionado. Funciona en el navegador con un índice generado al compilar. El catálogo y los perfiles ofrecen descargas de citas en BibTeX y RIS.
 
 Añade antiguos integrantes confirmados en `src/content/former-members.json` con `slug`, `name` y `source`. Los campos opcionales `period` y `periodEn` muestran el período documentado en español e inglés.
 

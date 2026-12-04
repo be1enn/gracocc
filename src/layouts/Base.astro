@@ -9,7 +9,6 @@ import '../styles/editorial.css';
 import '../styles/brand-backdrop.css';
 import '../styles/sections.css';
 import '../styles/features.css';
-import ThemeSwitch from '../components/ThemeSwitch.astro';
 import {alternatePath,labels,localizedPath,navigation} from '../i18n/config.mjs';
 import {nameEn} from '../i18n/english.mjs';
 import '../styles/scientific-backdrop.css';
@@ -38,12 +37,6 @@ const nav=navigation.map(key=>[localizedPath(key,lang),labels(key,lang),key?key+
 <html lang={lang}>
 <head>
 <meta charset="utf-8" />
-<script is:inline>
-try {
- const preference=localStorage.getItem('gracocc-theme');
- document.documentElement.dataset.theme=preference==='dark'||(preference!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
-} catch {}
-</script>
 {(reviewEnabled || Astro.props.noindex) && <meta name="robots" content="noindex, nofollow" />}
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{pageTitle}</title>
@@ -82,7 +75,6 @@ try {
 </nav>
 <div class="header-tools">
 <a class="header-tool" href={url(localizedPath('buscar',lang))}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>{en?'Search':'Buscar'}</a>
-<ThemeSwitch {lang} />
 {switchLang && <a class="header-tool" href={url(other)} hreflang={en?'es':'en'} lang={en?'es':'en'}>{en?'Español':'English'}</a>}
 </div></div></header>
 <main id="contenido" tabindex="-1"><ScientificBackdrop /><slot /></main>

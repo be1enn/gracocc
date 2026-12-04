@@ -14,19 +14,6 @@
 .search-list a{font-weight:650}
 .search-list p{margin:.3rem 0 0;color:var(--muted)}
 #search-total{margin-bottom:.85rem;color:var(--muted)}
-:root[data-theme="dark"]{color-scheme:dark;--primary:#eef3ff;--secondary:#253f80;--accent:#a7c4ff;--bg:#111827;--alt:#19243a;--pale:#1c2943;--text:#f0f3fb;--muted:#c1cee8;--border:#566888;--hero-ink:#eef3ff;--line-dark:#7389b3;--graphic-ink:#b6caff;--highlight:#ffcb74;--highlight-hover:#ffdf9e;--warm-bg:#443017;--warm-ink:#ffe1a8}
-[data-theme="dark"] :is(.footer,.institution,.publications-band,.research-panel){background:#0b1430}
-[data-theme="dark"] :is(.front-cover,.page-head).has-brand-backdrop{background:#101b42}
-[data-theme="dark"] .research-panel.cosmologia{background:#233b7a}
-[data-theme="dark"] :is(input,select,.purpose-card,.review-tile,.review-portrait,.review-research){background:var(--bg);color:var(--text)}
-[data-theme="dark"] :is(input,select){border-color:var(--border)}
-[data-theme="dark"] .filters select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23edf3ff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-position:right .8rem center;background-repeat:no-repeat}
-[data-theme="dark"] .button{background:#b5caff;color:#0b1430;border-color:#b5caff}
-[data-theme="dark"] .front-cover.has-brand-backdrop .button{background:var(--highlight);color:#101b42;border-color:var(--highlight)}
-[data-theme="dark"] .site-logo img{filter:none}
-[data-theme="dark"] .scientific-backdrop{color:#253650}
 
 .publication-profiles{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .65rem;font-size:.82rem}
 .publication-profiles span{font-weight:600;color:var(--muted)}
-[data-theme="dark"] .button:hover{background:#d2e0ff}
-[data-theme="dark"] .front-cover.has-brand-backdrop .button:hover{background:var(--highlight-hover)}

@@ -35,23 +35,22 @@ test('global search works in Spanish and English and returns relevant links',asy
   await expect(page.getByRole('link',{name:'Introduction to Quantum Information',exact:true})).toBeVisible();
 });
 
-test('the theme persists between routes and the English switch keeps the current profile',async ({page})=>{
-  await page.emulateMedia({colorScheme:'light'});
+test('the light palette stays active and the English switch keeps the current profile',async ({page})=>{
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.addInitScript(() => localStorage.setItem('gracocc-theme', 'dark'));
   await page.goto('miembros/fredy-medina-gamboa/');
   const locale=page.locator('.header-tools');
-  await locale.getByRole('button',{name:'Modo oscuro'}).click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await expect(locale.getByRole('button')).toHaveCount(0);
+  await expect(page.locator('html')).toHaveCSS('color-scheme','light only');
   await locale.getByRole('link',{name:'English',exact:true}).click();
   await expect(page).toHaveURL(/\/en\/members\/fredy-medina-gamboa\/$/);
-  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
-  await expect(locale.getByRole('button',{name:'Dark mode'})).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('html')).toHaveCSS('color-scheme','light only');
   await expect(page.getByRole('heading',{name:'Linked publications'})).toBeVisible();
   const report=await new AxeBuilder({page}).withRules(['color-contrast']).analyze();
   expect(report.violations.map(v=>v.nodes.map(n=>n.target))).toEqual([]);
   await locale.getByRole('link',{name:'Español',exact:true}).click();
   await expect(page).toHaveURL(/\/miembros\/fredy-medina-gamboa\/$/);
-  await locale.getByRole('button',{name:'Modo oscuro'}).click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  await expect(page.locator('html')).toHaveCSS('color-scheme','light only');
   await page.goto('en/');
   await expect(page.locator('.header-tools').getByRole('link',{name:'Español',exact:true})).toBeVisible();
   await page.locator('.header-tools').getByRole('link',{name:'Español',exact:true}).click();
